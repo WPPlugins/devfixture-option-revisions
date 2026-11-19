@@ -1,0 +1,857 @@
+# Copyright (C) 2026 DevFixture
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: DevFixture Option Revisions 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/devfixture-option-revisions\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-28T13:06:32+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.11.0\n"
+"X-Domain: devfixture-option-revisions\n"
+
+#. Plugin Name of the plugin
+#: devfixture-option-revisions.php
+#: includes/Admin/AdminController.php:87
+#: includes/Admin/AdminController.php:263
+msgid "DevFixture Option Revisions"
+msgstr ""
+
+#. Description of the plugin
+#: devfixture-option-revisions.php
+msgid "Record, compare, and safely restore revision history for selected WordPress options."
+msgstr ""
+
+#. Author of the plugin
+#: devfixture-option-revisions.php
+msgid "DevFixture"
+msgstr ""
+
+#. Author URI of the plugin
+#: devfixture-option-revisions.php
+msgid "https://devfixture.com/"
+msgstr ""
+
+#: includes/Activator.php:26
+msgid "Option Revisions requires WordPress 6.2 and PHP 8.4 or later."
+msgstr ""
+
+#: includes/Activator.php:30
+msgid "Option Revisions could not create its database tables."
+msgstr ""
+
+#: includes/Admin/AdminController.php:59
+#: includes/Admin/AdminController.php:268
+msgid "Settings"
+msgstr ""
+
+#: includes/Admin/AdminController.php:87
+msgid "Option revisions"
+msgstr ""
+
+#: includes/Admin/AdminController.php:109
+msgid "Saving tracking settings…"
+msgstr ""
+
+#: includes/Admin/AdminController.php:110
+msgid "The tracking request could not be confirmed. Check your connection and try again."
+msgstr ""
+
+#: includes/Admin/AdminController.php:111
+msgid "Tracking was saved, but the table could not be refreshed. Reload the page to see the latest results."
+msgstr ""
+
+#: includes/Admin/AdminController.php:112
+#: includes/Admin/OptionsListTable.php:127
+msgid "Track option"
+msgstr ""
+
+#: includes/Admin/AdminController.php:113
+#: includes/Admin/HistoryPage.php:73
+#: includes/Admin/OptionsListTable.php:127
+msgid "Stop tracking"
+msgstr ""
+
+#: includes/Admin/AdminController.php:114
+#: includes/Admin/OptionsListTable.php:111
+#: includes/Admin/OptionsPage.php:43
+msgid "Tracked"
+msgstr ""
+
+#: includes/Admin/AdminController.php:115
+#: includes/Admin/OptionsListTable.php:111
+#: includes/Admin/OptionsPage.php:44
+msgid "Untracked"
+msgstr ""
+
+#: includes/Admin/AdminController.php:212
+msgid "Pagination"
+msgstr ""
+
+#: includes/Admin/AdminController.php:214
+msgid "Previous page"
+msgstr ""
+
+#. translators: 1: current page, 2: total pages.
+#: includes/Admin/AdminController.php:218
+msgid "Page %1$d of %2$d"
+msgstr ""
+
+#: includes/Admin/AdminController.php:220
+msgid "Next page"
+msgstr ""
+
+#: includes/Admin/AdminController.php:235
+msgid "System / unknown user"
+msgstr ""
+
+#: includes/Admin/AdminController.php:247
+msgid "Restoration"
+msgstr ""
+
+#: includes/Admin/AdminController.php:251
+msgid "Created"
+msgstr ""
+
+#: includes/Admin/AdminController.php:251
+msgid "Updated"
+msgstr ""
+
+#: includes/Admin/AdminController.php:251
+msgid "Deleted"
+msgstr ""
+
+#: includes/Admin/AdminController.php:251
+msgid "Initial snapshot"
+msgstr ""
+
+#: includes/Admin/AdminController.php:251
+#: includes/Admin/HistoryPage.php:115
+msgid "Unknown"
+msgstr ""
+
+#: includes/Admin/AdminController.php:263
+msgid "Option Revisions sections"
+msgstr ""
+
+#: includes/Admin/AdminController.php:265
+msgid "Overview"
+msgstr ""
+
+#: includes/Admin/AdminController.php:266
+msgid "Options"
+msgstr ""
+
+#: includes/Admin/AdminController.php:267
+msgid "History"
+msgstr ""
+
+#: includes/Admin/AdminController.php:276
+msgid "Tables can be scrolled horizontally to reveal all columns and actions."
+msgstr ""
+
+#: includes/Admin/AdminController.php:285
+msgid "A revision or maintenance write failed. Some history may be missing. Check the database before relying on a restore."
+msgstr ""
+
+#: includes/Admin/AdminController.php:287
+msgid "Acknowledge database warning"
+msgstr ""
+
+#: includes/Admin/AdminController.php:318
+msgid "Configuration history, from this point forward"
+msgstr ""
+
+#: includes/Admin/AdminController.php:318
+msgid "Choose options to track, then inspect and restore their recorded states. Changes made before tracking began are not available."
+msgstr ""
+
+#: includes/Admin/AdminController.php:321
+msgid "Tracked existing options"
+msgstr ""
+
+#: includes/Admin/AdminController.php:322
+msgid "Approximate revisions"
+msgstr ""
+
+#: includes/Admin/AdminController.php:323
+msgid "Approximate table storage"
+msgstr ""
+
+#: includes/Admin/AdminController.php:324
+msgid "Latest activity (UTC)"
+msgstr ""
+
+#: includes/Admin/AdminController.php:329
+msgid "Choose options to track"
+msgstr ""
+
+#: includes/Admin/AdminController.php:329
+msgid "Recent activity"
+msgstr ""
+
+#: includes/Admin/AdminController.php:331
+msgid "No revisions recorded yet. Changes will appear here after tracking begins."
+msgstr ""
+
+#: includes/Admin/AdminController.php:335
+msgid "Recent option activity"
+msgstr ""
+
+#: includes/Admin/AdminController.php:335
+#: includes/Admin/TrackedOptionsListTable.php:65
+msgid "Option"
+msgstr ""
+
+#: includes/Admin/AdminController.php:335
+msgid "Change"
+msgstr ""
+
+#: includes/Admin/AdminController.php:335
+#: includes/Admin/HistoryPage.php:103
+msgid "Date (UTC)"
+msgstr ""
+
+#: includes/Admin/AdminController.php:335
+#: includes/Admin/HistoryPage.php:103
+msgid "User / context"
+msgstr ""
+
+#: includes/Admin/AdminController.php:352
+msgid "Enter a valid option name, up to 191 bytes."
+msgstr ""
+
+#: includes/Admin/AdminController.php:361
+msgid "Tracking enabled."
+msgstr ""
+
+#: includes/Admin/AdminController.php:361
+msgid "Tracking disabled."
+msgstr ""
+
+#: includes/Admin/AdminController.php:366
+msgid "Tracking is enabled, but the initial snapshot could not be saved. Future changes will still be tracked."
+msgstr ""
+
+#: includes/Admin/AdminController.php:383
+#: includes/Revisions/RestoreService.php:47
+#: includes/Security/AccessControl.php:42
+msgid "Permission denied."
+msgstr ""
+
+#: includes/Admin/AdminController.php:386
+#: includes/Admin/AdminController.php:411
+msgid "Use a POST request."
+msgstr ""
+
+#: includes/Admin/AdminController.php:389
+msgid "The request has expired. Reload the page and try again."
+msgstr ""
+
+#: includes/Admin/AdminController.php:393
+msgid "Invalid tracking state."
+msgstr ""
+
+#: includes/Admin/AdminController.php:420
+msgid "Settings saved."
+msgstr ""
+
+#: includes/Admin/AdminController.php:441
+msgid "Confirm the restoration before proceeding."
+msgstr ""
+
+#: includes/Admin/AdminController.php:446
+msgid "The live option already matches this state. No change was needed."
+msgstr ""
+
+#: includes/Admin/AdminController.php:446
+msgid "The option was restored and the change was recorded as a new revision."
+msgstr ""
+
+#: includes/Admin/AdminController.php:450
+msgid "Database warning acknowledged."
+msgstr ""
+
+#: includes/Admin/AdminController.php:453
+msgid "Unknown action."
+msgstr ""
+
+#: includes/Admin/AdminController.php:457
+msgid "The database operation failed. Changes were not confirmed."
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:36
+msgid "Tracked options"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:36
+msgid "Choose an option to view its revisions. Deleted options remain listed while tracking is enabled."
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:36
+msgid "Manage tracking"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:38
+msgid "Search tracked options"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:44
+msgid "Back to tracked options"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:47
+msgid "This option is protected. Its values cannot be inspected, tracked, or restored here."
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:58
+msgid "Revision tracking is disabled for this option."
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:60
+msgid "Tracking enabled"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:73
+#: includes/Admin/OptionsPage.php:95
+msgid "Enable tracking"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:77
+#: includes/Admin/HistoryPage.php:196
+#: includes/Admin/HistoryPage.php:370
+msgid "Current live state"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:85
+msgid "The current database state differs from the last recorded state. Changes may have bypassed tracking."
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:96
+msgid "Recorded revisions"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:98
+msgid "No revisions recorded yet."
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:98
+msgid "Changes will appear here after tracking begins."
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:102
+msgid "Revision history"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:103
+msgid "Revision"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:103
+msgid "Event / summary"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:103
+msgid "Source"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:103
+#: includes/Admin/OptionsListTable.php:69
+msgid "Actions"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:110
+msgid "Baseline captured; not a historical change."
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:110
+msgid "Option no longer exists."
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:110
+msgid "State saved after the change."
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:112
+msgid "Some values were not captured. Restore may be unavailable."
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:123
+msgid "Compare change"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:131
+msgid "Review restore"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:149
+#: includes/Admin/OptionsListTable.php:84
+#: includes/Revisions/DiffService.php:151
+msgid "Does not exist"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:173
+msgid "Enter a revision ID, “before:ID”, or “live”."
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:184
+#: includes/Admin/HistoryPage.php:240
+msgid "Invalid snapshot."
+msgstr ""
+
+#. translators: %d: revision ID.
+#: includes/Admin/HistoryPage.php:199
+msgid "Before revision #%d"
+msgstr ""
+
+#. translators: %d: revision ID.
+#: includes/Admin/HistoryPage.php:202
+msgid "After revision #%d"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:226
+msgid "Compare states"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:226
+msgid "Enter a revision ID for its after state, “before:ID” for its before state, or “live” for the current database value. These controls describe the comparison shown below."
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:226
+msgid "From state"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:226
+msgid "To state"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:226
+msgid "Display"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:226
+msgid "Side by side"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:226
+msgid "Unified"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:227
+msgid "Compare"
+msgstr ""
+
+#. translators: %d: revision ID.
+#: includes/Admin/HistoryPage.php:245
+msgid "Before revision #%d (older)"
+msgstr ""
+
+#. translators: %d: revision ID.
+#: includes/Admin/HistoryPage.php:247
+msgid "After revision #%d (newer)"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:257
+msgid "Review restore of the before state"
+msgstr ""
+
+#. translators: %s: revision ID or live label.
+#: includes/Admin/HistoryPage.php:262
+msgid "From: %s"
+msgstr ""
+
+#. translators: %s: selected revision or live state.
+#: includes/Admin/HistoryPage.php:264
+msgid "To: %s"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:266
+msgid "The “From” revision is newer than the “To” revision. This comparison runs backwards in time."
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:295
+msgid "This comparison contains redacted or incomplete values. Hidden differences cannot be determined."
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:299
+msgid "No differences in the captured values."
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:304
+msgid "Field-level comparison"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:306
+#: includes/Admin/HistoryPage.php:309
+#: includes/Admin/HistoryPage.php:332
+msgid "− Removed"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:306
+#: includes/Admin/HistoryPage.php:308
+#: includes/Admin/HistoryPage.php:334
+msgid "+ Added"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:310
+msgid "~ Modified"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:311
+msgid "~ Reordered"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:341
+msgid "Only the first 200 field differences are shown. Long previews are truncated; stored snapshots are unchanged."
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:356
+msgid "Confirm restoration"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:364
+msgid "The current value cannot be fully preserved. Restoration is unavailable because it would not be reversible."
+msgstr ""
+
+#. translators: 1: before/after state, 2: revision ID.
+#: includes/Admin/HistoryPage.php:369
+msgid "Restore the %1$s state of revision #%2$d."
+msgstr ""
+
+#. translators: 1: before/after state, 2: revision ID.
+#: includes/Admin/HistoryPage.php:369
+msgid "before"
+msgstr ""
+
+#. translators: 1: before/after state, 2: revision ID.
+#: includes/Admin/HistoryPage.php:369
+msgid "after"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:370
+msgid "Requested state"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:371
+msgid "This changes site configuration and runs the normal WordPress option callbacks. Review the values carefully. The live state will be checked again before applying the change."
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:382
+msgid "I reviewed the change and want to restore this state."
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:383
+msgid "Restore this revision"
+msgstr ""
+
+#: includes/Admin/HistoryPage.php:384
+msgid "Cancel"
+msgstr ""
+
+#: includes/Admin/OptionsListTable.php:62
+msgid "Option / preview"
+msgstr ""
+
+#: includes/Admin/OptionsListTable.php:63
+msgid "Type"
+msgstr ""
+
+#: includes/Admin/OptionsListTable.php:64
+msgid "Size"
+msgstr ""
+
+#: includes/Admin/OptionsListTable.php:65
+msgid "Autoload"
+msgstr ""
+
+#: includes/Admin/OptionsListTable.php:66
+#: includes/Admin/SettingsPage.php:35
+msgid "Tracking"
+msgstr ""
+
+#: includes/Admin/OptionsListTable.php:67
+#: includes/Admin/TrackedOptionsListTable.php:66
+msgid "Revisions"
+msgstr ""
+
+#: includes/Admin/OptionsListTable.php:68
+#: includes/Admin/TrackedOptionsListTable.php:67
+msgid "Last recorded (UTC)"
+msgstr ""
+
+#: includes/Admin/OptionsListTable.php:84
+msgid "Protected value — hidden"
+msgstr ""
+
+#: includes/Admin/OptionsListTable.php:111
+msgid "Protected"
+msgstr ""
+
+#: includes/Admin/OptionsListTable.php:125
+msgid "Excluded"
+msgstr ""
+
+#: includes/Admin/OptionsListTable.php:161
+msgid "No matching options. Try another name or filter."
+msgstr ""
+
+#: includes/Admin/OptionsPage.php:37
+msgid "Browse options"
+msgstr ""
+
+#: includes/Admin/OptionsPage.php:37
+msgid "Tracking records future Options API changes. Protected and excluded options are omitted; sensitive fields are redacted."
+msgstr ""
+
+#: includes/Admin/OptionsPage.php:37
+msgid "Option name"
+msgstr ""
+
+#: includes/Admin/OptionsPage.php:40
+msgid "Tracking filter"
+msgstr ""
+
+#: includes/Admin/OptionsPage.php:42
+msgid "All options"
+msgstr ""
+
+#: includes/Admin/OptionsPage.php:49
+msgid "Sort by"
+msgstr ""
+
+#: includes/Admin/OptionsPage.php:51
+msgid "Name"
+msgstr ""
+
+#: includes/Admin/OptionsPage.php:52
+msgid "Largest first"
+msgstr ""
+
+#: includes/Admin/OptionsPage.php:53
+msgid "Latest revision activity"
+msgstr ""
+
+#: includes/Admin/OptionsPage.php:66
+msgid "Filter options"
+msgstr ""
+
+#: includes/Admin/OptionsPage.php:82
+msgid "Track an option by exact name"
+msgstr ""
+
+#: includes/Admin/OptionsPage.php:82
+msgid "You can select an option before it exists. Its first creation will be recorded."
+msgstr ""
+
+#: includes/Admin/OptionsPage.php:94
+msgid "Exact option name"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:35
+msgid "Choose which options to track in the Options tab."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:36
+msgid "Initial snapshots"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:36
+msgid "Capture a baseline when tracking is enabled for an existing option."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:37
+msgid "Exclude transients"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:37
+msgid "Skip transient and site-transient option names."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:38
+msgid "View tracked options"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:38
+msgid "Storage"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:39
+msgid "Revisions per option"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:39
+msgid "Default 20. Cleanup gradually trims older records."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:40
+msgid "Maximum age (days)"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:40
+msgid "0 disables age-based cleanup."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:41
+msgid "Automatic cleanup"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:41
+msgid "Run hourly through WP-Cron, deleting at most 500 revisions and visiting at most 20 option names per batch."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:42
+msgid "Security"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:42
+msgid "Sensitive fields are redacted before storage. Redacted, incomplete, and object snapshots cannot be restored. Name-based detection is not comprehensive: unusually named secrets and personal data may remain."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:43
+msgid "Sensitive key patterns"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:43
+msgid "Case-insensitive key fragments, one per line. Applies to option names and nested array keys. Built-in patterns remain enabled."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:44
+msgid "Restore permission"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:44
+msgid "Protected core options"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:44
+msgid "Role definitions, plugin-owned settings, and internal option-cache names are also protected. These options cannot be tracked or restored."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:44
+msgid "Uninstall data policy"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:45
+msgid "Delete data on uninstall"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:45
+msgid "Permanently delete this site’s plugin tables and settings when the plugin is deleted. Default: preserve data. Preserved history can contain sensitive configuration."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:47
+msgid "Save settings"
+msgstr ""
+
+#: includes/Admin/TrackedOptionsListTable.php:68
+msgid "Current state"
+msgstr ""
+
+#: includes/Admin/TrackedOptionsListTable.php:81
+msgid "Last recorded"
+msgstr ""
+
+#: includes/Admin/TrackedOptionsListTable.php:93
+msgid "View history"
+msgstr ""
+
+#: includes/Admin/TrackedOptionsListTable.php:106
+msgid "Present"
+msgstr ""
+
+#: includes/Admin/TrackedOptionsListTable.php:106
+msgid "Not present"
+msgstr ""
+
+#: includes/Admin/TrackedOptionsListTable.php:118
+msgid "No tracked options found. Try another search or enable tracking in Options."
+msgstr ""
+
+#: includes/Database/LiveOptions.php:41
+msgid "The current option could not be read."
+msgstr ""
+
+#: includes/Database/RevisionRepository.php:62
+msgid "The revision could not be saved. Check database availability and storage."
+msgstr ""
+
+#: includes/Database/RevisionRepository.php:107
+msgid "Revision not found."
+msgstr ""
+
+#: includes/Database/RevisionRepository.php:111
+msgid "Snapshot integrity verification failed. This revision cannot be used."
+msgstr ""
+
+#: includes/Revisions/DiffService.php:143
+msgid "Not captured"
+msgstr ""
+
+#: includes/Revisions/DiffService.php:152
+msgid "[Redacted]"
+msgstr ""
+
+#: includes/Revisions/DiffService.php:153
+#: includes/Revisions/DiffService.php:161
+msgid "[Unsupported value]"
+msgstr ""
+
+#: includes/Revisions/DiffService.php:154
+msgid "Array key order changed"
+msgstr ""
+
+#: includes/Revisions/RestoreService.php:51
+msgid "Protected options cannot be restored."
+msgstr ""
+
+#: includes/Revisions/RestoreService.php:55
+msgid "Invalid snapshot selection."
+msgstr ""
+
+#: includes/Revisions/RestoreService.php:74
+msgid "This snapshot is redacted, incomplete, unsupported, or invalid. It cannot be restored."
+msgstr ""
+
+#: includes/Revisions/RestoreService.php:100
+msgid "The live option changed after confirmation was opened. Review it and confirm again."
+msgstr ""
+
+#: includes/Revisions/RestoreService.php:104
+msgid "The live value cannot be fully preserved. Restore is blocked so the operation remains reversible."
+msgstr ""
+
+#: includes/Revisions/RestoreService.php:137
+msgid "The operation ran, but its result could not be verified or audited. Inspect the current option before retrying."
+msgstr ""
+
+#: includes/Revisions/RestoreService.php:156
+msgid "The option changed, but its restoration history could not be saved. The change and audit are not atomic. Inspect the current value before proceeding."
+msgstr ""
+
+#: includes/Revisions/RestoreService.php:161
+msgid "Restore did not reach the requested value. A database failure, concurrent write, or option filter may have intervened. Any observed change was recorded."
+msgstr ""
+
+#: includes/Revisions/RevisionSerializer.php:330
+msgid "Sensitive fields were redacted. This state cannot be restored."
+msgstr ""
+
+#: includes/Revisions/RevisionSerializer.php:331
+msgid "The size, depth, or item limit was exceeded. This state cannot be restored."
+msgstr ""
+
+#: includes/Revisions/RevisionSerializer.php:332
+msgid "This state contains unsupported or invalid data and cannot be restored."
+msgstr ""
+
+#: includes/Tracking/TrackingRules.php:104
+msgid "This option is protected or excluded by the transient policy."
+msgstr ""
+
+#: includes/Tracking/TrackingRules.php:111
+msgid "Tracking settings could not be saved."
+msgstr ""

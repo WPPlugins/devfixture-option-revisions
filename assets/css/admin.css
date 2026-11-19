@@ -1,0 +1,59 @@
+/* Native WordPress components own the visual language. */
+.df-or { max-width: 1600px; }
+.df-or h2 { margin-top: 24px; }
+.df-or h3 { margin-top: 24px; }
+.df-or p { max-width: 90ch; }
+.df-or .df-or-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 16px 0; }
+.df-or-table { overflow-x: auto; margin: 16px 0; }
+.df-or-table:focus-visible { outline: 2px solid #2271b1; outline-offset: 2px; }
+.df-or-table table { min-width: 700px; }
+.df-or-table td { vertical-align: top; }
+.df-or-table code { overflow-wrap: anywhere; }
+.df-or-preview { color: #50575e; max-width: 340px; margin-top: 8px; overflow-wrap: anywhere; }
+.df-or-options-list .column-option_name { width: 28%; }
+.df-or-options-list .column-last_change { width: 15%; }
+.df-or-options-list .column-actions { width: 13%; }
+.df-or-options-list td, .df-or-options-list code { overflow-wrap: anywhere; }
+.df-or-history-list .column-option_name { width: 45%; }
+.df-or-history-list td, .df-or-history-list code { overflow-wrap: anywhere; }
+.df-or-form { margin: 8px 0; }
+.df-or-form .form-table { max-width: 1000px; }
+.df-or-form .large-text { max-width: 600px; }
+.df-or-value { background: #fff; border: 1px solid #c3c4c7; padding: 16px; max-height: 240px; overflow: auto; max-width: 1000px; }
+.df-or pre { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+/* Use WordPress's revisions stylesheet and core diff markup. */
+.df-or-diff { margin: 16px 0; }
+.df-or-diff-meta, .df-or-diff-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.df-or-diff-meta { margin-bottom: 16px; overflow-wrap: anywhere; }
+.df-or-diff-legend { margin-bottom: 24px; }
+.df-or-diff-legend span { padding: 8px; }
+.df-or-diff-legend span:first-child { background: #fcf0f1; }
+.df-or-diff-legend span:last-child { background: #edfaef; }
+.df-or-diff .df-or-diff-field { margin: 24px 0 8px; font-size: 14px; }
+.df-or-diff-field code { overflow-wrap: anywhere; }
+.df-or-diff-field span { font-weight: 400; }
+.df-or-diff table.diff { border-spacing: 0; }
+.df-or-diff table.diff td { overflow-wrap: anywhere; }
+.df-or-pagination { display: flex; gap: 8px; align-items: center; }
+.df-or-stats { display: flex; gap: 24px; flex-wrap: wrap; padding: 16px 0; border-bottom: 1px solid #c3c4c7; }
+.df-or-stats dt { color: #50575e; }
+.df-or-stats dd { margin: 8px 0 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.df-or details { margin: 16px 0; }
+.df-or summary { cursor: pointer; }
+@media (max-width: 782px) {
+ .df-or .nav-tab-wrapper { display: flex; flex-wrap: wrap; }
+ .df-or .nav-tab { margin: 0 4px 0 0; }
+ .df-or-toolbar input { max-width: 100%; }
+ .df-or-toolbar label { flex-basis: 100%; }
+ .df-or-form input:not([type=checkbox]):not([type=radio]):not([type=hidden]) { max-width: 100%; }
+ .df-or-stats { gap: 16px 24px; }
+ .df-or-stats > div { min-width: 45%; }
+}
+.df-or-table table { min-width: 1000px; }
+.df-or-table th:first-child { min-width: 240px; }
+.df-or h2 code { overflow-wrap: anywhere; }
+.df-or-form input[type=number] { width: 110px; }
+.df-or-table-hint { display: none; }
+@media (max-width: 782px) {
+ .df-or-table-hint { display: block; color: #50575e; }
+}
