@@ -95,7 +95,11 @@ final class OptionsListTable extends \WP_List_Table {
 	 * @return string Escaped column markup.
 	 */
 	public function column_option_name( $item ) {
-		return '<a href="' . esc_url( AdminController::url( 'history', array( 'option' => $item['option_name'] ) ) ) . '"><code>' . esc_html( $item['option_name'] ) . '</code></a><div class="df-or-preview">' . esc_html( mb_substr( $item['preview'], 0, 160 ) . ( mb_strlen( $item['preview'] ) > 160 ? '…' : '' ) ) . '</div>';
+		$source = __( 'Stored in database', 'devfixture-option-revisions' );
+		if ( empty( $item['present'] ) ) {
+			$source = ! empty( $item['observed_at'] ) ? __( 'Not stored · Observed in use', 'devfixture-option-revisions' ) : ( ! empty( $item['code_scan'] ) ? __( 'Not stored · Found in code', 'devfixture-option-revisions' ) : __( 'Not stored · Manually selected', 'devfixture-option-revisions' ) );
+		}
+		return '<a href="' . esc_url( AdminController::url( 'history', array( 'option' => $item['option_name'] ) ) ) . '"><code>' . esc_html( $item['option_name'] ) . '</code></a><div class="description">' . esc_html( $source ) . '</div><div class="df-or-preview">' . esc_html( mb_substr( $item['preview'], 0, 160 ) . ( mb_strlen( $item['preview'] ) > 160 ? '…' : '' ) ) . '</div>';
 	}
 
 	/**
@@ -107,7 +111,7 @@ final class OptionsListTable extends \WP_List_Table {
 	 */
 	public function column_default( $item, $column_name ) {
 		$value = match ( $column_name ) {
-			'bytes' => 0 === (int) $item['bytes'] ? '0 B' : size_format( $item['bytes'] ),
+			'bytes' => null === $item['bytes'] ? '—' : ( 0 === (int) $item['bytes'] ? '0 B' : size_format( $item['bytes'] ) ),
 			'tracking' => $item['blocked'] ? __( 'Protected', 'devfixture-option-revisions' ) : ( $item['tracked'] ? __( 'Tracked', 'devfixture-option-revisions' ) : __( 'Untracked', 'devfixture-option-revisions' ) ),
 			default => $item[ $column_name ] ?? '—',
 		};

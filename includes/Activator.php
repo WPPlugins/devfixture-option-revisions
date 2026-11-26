@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use DevFixture\OptionRevisions\Database\Schema;
 use DevFixture\OptionRevisions\Maintenance\RetentionService;
+use DevFixture\OptionRevisions\Discovery\Crawler;
 /** Plugin lifecycle. */
 final class Activator {
 	/**
@@ -31,6 +32,7 @@ final class Activator {
 		}
 
 		// Network sites are initialized lazily, without enumerating sites or snapshotting options.
+		( new Crawler() )->request();
 	}
 
 	/**
@@ -45,6 +47,7 @@ final class Activator {
 
 		add_option( Settings::KEY, Settings::defaults(), '', false );
 		( new RetentionService( new Settings() ) )->schedule();
+		Crawler::schedule();
 		return true;
 	}
 
@@ -87,5 +90,8 @@ final class Activator {
 	private static function clear_schedule(): void {
 		wp_clear_scheduled_hook( RetentionService::HOOK );
 		wp_clear_scheduled_hook( 'df_or_manual_cleanup' );
+		wp_clear_scheduled_hook( Crawler::DAILY );
+		wp_clear_scheduled_hook( Crawler::BATCH );
+		delete_option( Crawler::JOB );
 	}
 }

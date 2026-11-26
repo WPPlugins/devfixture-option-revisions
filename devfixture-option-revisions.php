@@ -2,7 +2,7 @@
 /**
  * Plugin Name: DevFixture Option Revisions
  * Description: Record, compare, and safely restore revision history for selected WordPress options.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: DevFixture
  * Author URI: https://devfixture.com/
  * Requires at least: 6.2
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 define( 'DF_OR_FILE', __FILE__ );
-define( 'DF_OR_VERSION', '1.0.1' );
+define( 'DF_OR_VERSION', '1.0.2' );
 require_once __DIR__ . '/includes/autoload.php';
 
 register_activation_hook( __FILE__, array( DevFixture\OptionRevisions\Activator::class, 'activate' ) );

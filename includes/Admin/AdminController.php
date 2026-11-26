@@ -419,6 +419,22 @@ final class AdminController {
 		$result  = true;
 		$message = __( 'Settings saved.', 'devfixture-option-revisions' );
 		switch ( $op ) {
+			case 'discover':
+				$tab     = 'options';
+				$result  = $p->crawler->request();
+				$message = __( 'Discovery started. Larger scans continue in the background; reload to see progress.', 'devfixture-option-revisions' );
+				if ( $result ) {
+					$p->crawler->run();
+					$status = get_option( \DevFixture\OptionRevisions\Discovery\Crawler::STATUS, array() );
+					if ( in_array( $status['state'] ?? '', array( 'failed', 'unavailable' ), true ) ) {
+						$result = new \WP_Error( 'discovery', __( 'Discovery could not finish. See the scan status below.', 'devfixture-option-revisions' ) );
+					} elseif ( 'complete' === ( $status['state'] ?? '' ) ) {
+						$message = __( 'Discovery complete. The list includes newly found option names.', 'devfixture-option-revisions' );
+					}
+				} else {
+					$result = new \WP_Error( 'schedule', __( 'The scan could not be scheduled. Check WordPress cron and try again.', 'devfixture-option-revisions' ) );
+				}
+				break;
 			case 'track':
 				$tab     = 'history' === self::input( 'return_tab', '', true ) ? 'history' : 'options';
 				$enabled = '1' === self::input( 'enabled', '', true );

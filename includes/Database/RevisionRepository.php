@@ -220,6 +220,7 @@ final class RevisionRepository {
 	 */
 	public function browse( \DevFixture\OptionRevisions\Tracking\TrackingRules $rules, string $search, string $filter, string $sort, int $page ): array {
 		global $wpdb;
+		$from    = "(SELECT option_name FROM {$wpdb->options} UNION SELECT option_name FROM {$wpdb->prefix}df_or_discovered UNION SELECT option_name FROM {$wpdb->prefix}df_or_tracking) o LEFT JOIN {$wpdb->options} live ON live.option_name=o.option_name LEFT JOIN {$wpdb->prefix}df_or_tracking t ON t.option_name=o.option_name LEFT JOIN {$wpdb->prefix}df_or_discovered d ON d.option_name=o.option_name";
 		$where   = $wpdb->prepare( 'o.option_name LIKE %s', '%' . $wpdb->esc_like( $search ) . '%' ) . ' AND ' . $rules->eligibility_sql();
 		$tracked = $rules->sql();
 		if ( 'tracked' === $filter ) {
@@ -235,9 +236,9 @@ final class RevisionRepository {
 			'size'     => 'bytes DESC,o.option_name ASC',
 			'activity' => 'last_id DESC,o.option_name ASC',
 		)[ $sort ] ?? 'o.option_name ASC';
-		$total = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->options} o LEFT JOIN {$wpdb->prefix}df_or_tracking t ON t.option_name=o.option_name WHERE $where" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- Composed exclusively from prepared predicates.
+		$total = (int) $wpdb->get_var( "SELECT COUNT(*) FROM $from WHERE $where" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- Fixed site tables and prepared predicates.
 		$page  = min( max( 1, $page ), max( 1, (int) ceil( $total / 25 ) ) );
-		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT o.option_name,o.autoload,LENGTH(o.option_value) AS bytes,$tracked AS tracked,(SELECT COUNT(*) FROM {$wpdb->prefix}df_or_revisions r WHERE r.option_name=o.option_name) AS revisions,(SELECT MAX(id) FROM {$wpdb->prefix}df_or_revisions r WHERE r.option_name=o.option_name) AS last_id,(SELECT created_at FROM {$wpdb->prefix}df_or_revisions r WHERE r.option_name=o.option_name ORDER BY id DESC LIMIT 1) AS last_change FROM {$wpdb->options} o LEFT JOIN {$wpdb->prefix}df_or_tracking t ON t.option_name=o.option_name WHERE $where ORDER BY $order LIMIT 25 OFFSET %d", ( max( 1, $page ) - 1 ) * 25 ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- Fixed aliases and allowlisted order.
+		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT o.option_name,live.autoload,LENGTH(live.option_value) AS bytes,(live.option_name IS NOT NULL) AS present,d.code_scan,d.observed_at,$tracked AS tracked,(SELECT COUNT(*) FROM {$wpdb->prefix}df_or_revisions r WHERE r.option_name=o.option_name) AS revisions,(SELECT MAX(id) FROM {$wpdb->prefix}df_or_revisions r WHERE r.option_name=o.option_name) AS last_id,(SELECT created_at FROM {$wpdb->prefix}df_or_revisions r WHERE r.option_name=o.option_name ORDER BY id DESC LIMIT 1) AS last_change FROM $from WHERE $where ORDER BY $order LIMIT 25 OFFSET %d", ( max( 1, $page ) - 1 ) * 25 ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- Fixed aliases and allowlisted order.
 		return array(
 			'rows'  => $rows,
 			'total' => $total,

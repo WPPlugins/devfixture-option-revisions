@@ -4,7 +4,7 @@ Tags: options, revisions, settings, restore, history
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,6 +17,7 @@ Option Revisions brings revision history to WordPress configuration. Choose opti
 Built by DevFixture: https://devfixture.com/
 
 * Track only options explicitly selected in the Options tab.
+* Discover not-yet-saved option names by scanning active plugin/theme code and observing option reads. Start a scan manually or let the daily background scan run.
 * Start and stop tracking without reloading the page or changing its filters. Protected and excluded options stay out of the browser.
 * Creation, updates, deletion, and explicitly labeled initial snapshots.
 * Native WordPress tables and pagination for options and tracked-option history, with search and sorting.
@@ -66,6 +67,12 @@ Requires WordPress 6.2 and PHP 8.4 or later. The original full-suite test baseli
 
 No. History begins when tracking is enabled. An initial snapshot is a baseline, not an earlier historical event.
 
+= Can I find options before they have been saved? =
+
+Yes. Options combines saved options, cached discoveries, and manually selected names. Use Scan for options to inspect local PHP in active plugins, MU plugins, and the active theme. An initial scan is queued on activation or upgrade, and scans repeat daily through WordPress cron. Larger scans continue in batches; site traffic or a system cron runner is needed for background progress. The page shows scan progress and whether an option is stored or was found in code/in use.
+
+Only complete literal option names can be extracted from code. Dynamic names become discoverable after the relevant get_option() call runs while this plugin is loaded. Discovery never executes scanned code, sends it elsewhere, creates the discovered options, or stores their default values. Files over 2 MiB and scans beyond the processing bounds are reported as partial. Old code-only discoveries expire after a complete rescan; runtime-only discoveries expire after 30 days without observation. Explicit tracking selections are preserved.
+
 = Does it identify which plugin changed an option? =
 
 No plugin is guessed from execution context. Source remains Unknown unless the operation is an explicit restore performed by this plugin.
@@ -108,6 +115,11 @@ Deactivation preserves data. Uninstall preserves history by default. Enable Dele
 
 == Changelog ==
 
+= 1.0.2 =
+* Discover option names from active plugin and theme code, including options not yet saved.
+* Run discovery on demand, daily through WordPress cron, and after activation or upgrade.
+* Observe option reads and show cached discoveries alongside stored options, with tracking available before the first save.
+
 = 1.0.1 =
 * Fix the Exact option name input to use native WordPress text-field styling and height.
 
@@ -117,6 +129,9 @@ Deactivation preserves data. Uninstall preserves history by default. Enable Dele
 * Align the activation requirement with the declared WordPress 6.2 minimum.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Adds background discovery of option names before their first save. A per-site name cache is created automatically.
 
 = 1.0.1 =
 Corrects the styling and height of the Exact option name input.

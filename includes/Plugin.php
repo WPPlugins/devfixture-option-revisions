@@ -26,9 +26,24 @@ use DevFixture\OptionRevisions\Revisions\RestoreService;
 use DevFixture\OptionRevisions\Revisions\DiffService;
 use DevFixture\OptionRevisions\Maintenance\RetentionService;
 use DevFixture\OptionRevisions\Admin\AdminController;
+use DevFixture\OptionRevisions\Database\Schema;
+use DevFixture\OptionRevisions\Discovery\Crawler;
+use DevFixture\OptionRevisions\Discovery\Observer;
 
 /** Per-site composition root. */
 final class Plugin {
+	/**
+	 * Background option-name discovery.
+	 *
+	 * @var Crawler
+	 */
+	public Crawler $crawler;
+	/**
+	 * Passive runtime discovery.
+	 *
+	 * @var Observer
+	 */
+	public Observer $observer;
 	/**
 	 * Component state.
 	 *
@@ -142,8 +157,13 @@ final class Plugin {
 		$this->snapshots         = new SnapshotService( $this->live, $this->repository );
 		$this->diff              = new DiffService();
 		$this->retention         = new RetentionService( $this->settings );
-		$this->tracker->set_enabled( $this->initialize_site() );
+		$this->crawler           = new Crawler();
+		$this->observer          = new Observer();
+		$this->observer->enabled = $this->initialize_site();
+		$this->tracker->set_enabled( $this->observer->enabled );
 		$this->tracker->register();
+		$this->crawler->register();
+		$this->observer->register();
 		add_action( RetentionService::HOOK, array( $this->retention, 'run' ) );
 		if ( is_admin() ) {
 			$this->admin = new AdminController( $this );
@@ -159,8 +179,9 @@ final class Plugin {
 	private function initialize_site(): bool {
 		if ( is_multisite() && ! wp_is_site_initialized( get_current_blog_id() ) ) {
 			return false; }
-		if ( '1' !== get_option( 'df_or_schema' ) ) {
+		if ( Schema::VERSION !== get_option( 'df_or_schema' ) ) {
 			return Activator::site(); }
+		Crawler::schedule();
 		return true;
 	}
 
@@ -182,8 +203,10 @@ final class Plugin {
 	 * @return void Nothing.
 	 */
 	public function switch_site(): void {
+		$this->observer->enabled = false;
 		$this->settings->clear();
 		$this->rules->clear();
-		$this->tracker->set_enabled( $this->initialize_site() );
+		$this->observer->enabled = $this->initialize_site();
+		$this->tracker->set_enabled( $this->observer->enabled );
 	}
 }

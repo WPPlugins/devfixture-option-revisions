@@ -14,6 +14,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /** Per-site storage schema. */
 final class Schema {
+	/** Current storage layout. */
+	public const VERSION = '2';
 	/**
 	 * Create the current site tables and record the schema version.
 	 *
@@ -60,7 +62,19 @@ final class Schema {
 			return false;
 		}
 
-		update_option( 'df_or_schema', '1', false );
+		dbDelta(
+			"CREATE TABLE {$wpdb->prefix}df_or_discovered (
+ option_name varchar(191) NOT NULL,
+ code_scan char(32) NOT NULL DEFAULT '',
+ observed_at datetime DEFAULT NULL,
+ PRIMARY KEY  (option_name)
+) $charset;"
+		);
+		if ( $wpdb->last_error ) {
+			return false;
+		}
+
+		update_option( 'df_or_schema', self::VERSION, false );
 		return true;
 	}
 }

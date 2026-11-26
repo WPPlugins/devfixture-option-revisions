@@ -21,6 +21,8 @@ function df_or_uninstall_site() {
 	global $wpdb;
 	wp_clear_scheduled_hook( 'df_or_cleanup' );
 	wp_clear_scheduled_hook( 'df_or_manual_cleanup' );
+	wp_clear_scheduled_hook( 'df_or_discovery_daily' );
+	wp_clear_scheduled_hook( 'df_or_discovery_batch' );
 	$config = get_option( 'df_or_settings', array() );
 	if ( empty( $config['uninstall'] ) ) {
 		return;
@@ -28,7 +30,8 @@ function df_or_uninstall_site() {
 
 	$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}df_or_revisions" );
 	$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}df_or_tracking" );
-	foreach ( array( 'df_or_settings', 'df_or_schema', 'df_or_failure', 'df_or_cleanup_job', 'df_or_cleanup_cursor' ) as $name ) {
+	$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}df_or_discovered" );
+	foreach ( array( 'df_or_settings', 'df_or_schema', 'df_or_failure', 'df_or_cleanup_job', 'df_or_cleanup_cursor', 'df_or_discovery_job', 'df_or_discovery_status' ) as $name ) {
 		delete_option( $name );
 	}
 

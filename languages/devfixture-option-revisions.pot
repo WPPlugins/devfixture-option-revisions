@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: DevFixture Option Revisions 1.0.1\n"
+"Project-Id-Version: DevFixture Option Revisions 1.0.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/devfixture-option-revisions\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-28T13:06:32+00:00\n"
+"POT-Creation-Date: 2026-11-26T14:41:47+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: devfixture-option-revisions\n"
@@ -36,11 +36,11 @@ msgstr ""
 msgid "https://devfixture.com/"
 msgstr ""
 
-#: includes/Activator.php:26
+#: includes/Activator.php:27
 msgid "Option Revisions requires WordPress 6.2 and PHP 8.4 or later."
 msgstr ""
 
-#: includes/Activator.php:30
+#: includes/Activator.php:31
 msgid "Option Revisions could not create its database tables."
 msgstr ""
 
@@ -66,25 +66,25 @@ msgid "Tracking was saved, but the table could not be refreshed. Reload the page
 msgstr ""
 
 #: includes/Admin/AdminController.php:112
-#: includes/Admin/OptionsListTable.php:127
+#: includes/Admin/OptionsListTable.php:131
 msgid "Track option"
 msgstr ""
 
 #: includes/Admin/AdminController.php:113
 #: includes/Admin/HistoryPage.php:73
-#: includes/Admin/OptionsListTable.php:127
+#: includes/Admin/OptionsListTable.php:131
 msgid "Stop tracking"
 msgstr ""
 
 #: includes/Admin/AdminController.php:114
-#: includes/Admin/OptionsListTable.php:111
-#: includes/Admin/OptionsPage.php:43
+#: includes/Admin/OptionsListTable.php:115
+#: includes/Admin/OptionsPage.php:45
 msgid "Tracked"
 msgstr ""
 
 #: includes/Admin/AdminController.php:115
-#: includes/Admin/OptionsListTable.php:111
-#: includes/Admin/OptionsPage.php:44
+#: includes/Admin/OptionsListTable.php:115
+#: includes/Admin/OptionsPage.php:46
 msgid "Untracked"
 msgstr ""
 
@@ -260,27 +260,43 @@ msgstr ""
 msgid "Settings saved."
 msgstr ""
 
-#: includes/Admin/AdminController.php:441
-msgid "Confirm the restoration before proceeding."
+#: includes/Admin/AdminController.php:425
+msgid "Discovery started. Larger scans continue in the background; reload to see progress."
 msgstr ""
 
-#: includes/Admin/AdminController.php:446
-msgid "The live option already matches this state. No change was needed."
+#: includes/Admin/AdminController.php:430
+msgid "Discovery could not finish. See the scan status below."
 msgstr ""
 
-#: includes/Admin/AdminController.php:446
-msgid "The option was restored and the change was recorded as a new revision."
+#: includes/Admin/AdminController.php:432
+msgid "Discovery complete. The list includes newly found option names."
 msgstr ""
 
-#: includes/Admin/AdminController.php:450
-msgid "Database warning acknowledged."
-msgstr ""
-
-#: includes/Admin/AdminController.php:453
-msgid "Unknown action."
+#: includes/Admin/AdminController.php:435
+msgid "The scan could not be scheduled. Check WordPress cron and try again."
 msgstr ""
 
 #: includes/Admin/AdminController.php:457
+msgid "Confirm the restoration before proceeding."
+msgstr ""
+
+#: includes/Admin/AdminController.php:462
+msgid "The live option already matches this state. No change was needed."
+msgstr ""
+
+#: includes/Admin/AdminController.php:462
+msgid "The option was restored and the change was recorded as a new revision."
+msgstr ""
+
+#: includes/Admin/AdminController.php:466
+msgid "Database warning acknowledged."
+msgstr ""
+
+#: includes/Admin/AdminController.php:469
+msgid "Unknown action."
+msgstr ""
+
+#: includes/Admin/AdminController.php:473
 msgid "The database operation failed. Changes were not confirmed."
 msgstr ""
 
@@ -317,7 +333,7 @@ msgid "Tracking enabled"
 msgstr ""
 
 #: includes/Admin/HistoryPage.php:73
-#: includes/Admin/OptionsPage.php:95
+#: includes/Admin/OptionsPage.php:97
 msgid "Enable tracking"
 msgstr ""
 
@@ -587,68 +603,134 @@ msgstr ""
 msgid "Protected value — hidden"
 msgstr ""
 
-#: includes/Admin/OptionsListTable.php:111
+#: includes/Admin/OptionsListTable.php:98
+msgid "Stored in database"
+msgstr ""
+
+#: includes/Admin/OptionsListTable.php:100
+msgid "Not stored · Observed in use"
+msgstr ""
+
+#: includes/Admin/OptionsListTable.php:100
+msgid "Not stored · Found in code"
+msgstr ""
+
+#: includes/Admin/OptionsListTable.php:100
+msgid "Not stored · Manually selected"
+msgstr ""
+
+#: includes/Admin/OptionsListTable.php:115
 msgid "Protected"
 msgstr ""
 
-#: includes/Admin/OptionsListTable.php:125
+#: includes/Admin/OptionsListTable.php:129
 msgid "Excluded"
 msgstr ""
 
-#: includes/Admin/OptionsListTable.php:161
+#: includes/Admin/OptionsListTable.php:165
 msgid "No matching options. Try another name or filter."
 msgstr ""
 
-#: includes/Admin/OptionsPage.php:37
+#: includes/Admin/OptionsPage.php:39
 msgid "Browse options"
 msgstr ""
 
-#: includes/Admin/OptionsPage.php:37
+#: includes/Admin/OptionsPage.php:39
 msgid "Tracking records future Options API changes. Protected and excluded options are omitted; sensitive fields are redacted."
 msgstr ""
 
-#: includes/Admin/OptionsPage.php:37
+#: includes/Admin/OptionsPage.php:39
 msgid "Option name"
 msgstr ""
 
-#: includes/Admin/OptionsPage.php:40
+#: includes/Admin/OptionsPage.php:42
 msgid "Tracking filter"
 msgstr ""
 
-#: includes/Admin/OptionsPage.php:42
+#: includes/Admin/OptionsPage.php:44
 msgid "All options"
 msgstr ""
 
-#: includes/Admin/OptionsPage.php:49
+#: includes/Admin/OptionsPage.php:51
 msgid "Sort by"
 msgstr ""
 
-#: includes/Admin/OptionsPage.php:51
+#: includes/Admin/OptionsPage.php:53
 msgid "Name"
 msgstr ""
 
-#: includes/Admin/OptionsPage.php:52
+#: includes/Admin/OptionsPage.php:54
 msgid "Largest first"
 msgstr ""
 
-#: includes/Admin/OptionsPage.php:53
+#: includes/Admin/OptionsPage.php:55
 msgid "Latest revision activity"
 msgstr ""
 
-#: includes/Admin/OptionsPage.php:66
+#: includes/Admin/OptionsPage.php:68
 msgid "Filter options"
 msgstr ""
 
-#: includes/Admin/OptionsPage.php:82
+#: includes/Admin/OptionsPage.php:84
 msgid "Track an option by exact name"
 msgstr ""
 
-#: includes/Admin/OptionsPage.php:82
+#: includes/Admin/OptionsPage.php:84
 msgid "You can select an option before it exists. Its first creation will be recorded."
 msgstr ""
 
-#: includes/Admin/OptionsPage.php:94
+#: includes/Admin/OptionsPage.php:96
 msgid "Exact option name"
+msgstr ""
+
+#: includes/Admin/OptionsPage.php:106
+msgid "Code scanning requires the PHP tokenizer extension. Runtime discovery remains available."
+msgstr ""
+
+#: includes/Admin/OptionsPage.php:107
+msgid "Scan queued. It will start on a subsequent site request."
+msgstr ""
+
+#: includes/Admin/OptionsPage.php:108
+msgid "Scan in progress. Reload this page to see updated results."
+msgstr ""
+
+#: includes/Admin/OptionsPage.php:109
+msgid "Scan complete."
+msgstr ""
+
+#: includes/Admin/OptionsPage.php:110
+msgid "Scan finished with skipped files. Some names may be missing; previous discoveries were kept."
+msgstr ""
+
+#: includes/Admin/OptionsPage.php:111
+msgid "The scan could not finish. Retry or check file access and the database."
+msgstr ""
+
+#: includes/Admin/OptionsPage.php:113
+msgid "Discover options"
+msgstr ""
+
+#: includes/Admin/OptionsPage.php:113
+msgid "Scan active plugins and themes for option names before they are saved. Names are also discovered as the site uses them. Discovery runs daily and never creates or changes the options it finds."
+msgstr ""
+
+#: includes/Admin/OptionsPage.php:123
+msgid "Scan for options"
+msgstr ""
+
+#. translators: %s: Number of PHP files scanned.
+#: includes/Admin/OptionsPage.php:127
+msgid "Files scanned: %s."
+msgstr ""
+
+#. translators: %s: UTC completion date and time.
+#: includes/Admin/OptionsPage.php:131
+msgid "Last finished: %s UTC."
+msgstr ""
+
+#: includes/Admin/OptionsPage.php:133
+msgid "Large scans continue in the background through WordPress cron. Dynamic names appear after the relevant code runs; code discoveries are candidates, not saved values."
 msgstr ""
 
 #: includes/Admin/SettingsPage.php:35
