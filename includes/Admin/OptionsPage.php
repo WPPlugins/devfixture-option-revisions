@@ -91,7 +91,7 @@ final class OptionsPage {
 			),
 			'df-or-track-exact'
 		);
-		echo '<label for="df-or-option">' . esc_html__( 'Exact option name', 'devfixture-option-revisions' ) . '</label> <input required maxlength="191" id="df-or-option" name="option"> ';
+		echo '<label for="df-or-option">' . esc_html__( 'Exact option name', 'devfixture-option-revisions' ) . '</label> <input type="text" required maxlength="191" id="df-or-option" name="option"> ';
 		submit_button( __( 'Enable tracking', 'devfixture-option-revisions' ), 'secondary', 'submit', false );
 		echo '</form>';
 	}

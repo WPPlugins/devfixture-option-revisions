@@ -4,7 +4,7 @@ Tags: options, revisions, settings, restore, history
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -108,12 +108,18 @@ Deactivation preserves data. Uninstall preserves history by default. Enable Dele
 
 == Changelog ==
 
+= 1.0.1 =
+* Fix the Exact option name input to use native WordPress text-field styling and height.
+
 = 1.0.0 =
 * Initial implementation of option revision tracking, comparisons, safe restoration, and bounded retention.
 * Native WordPress revision diffs with inline highlights and a Settings shortcut on the plugins list.
 * Align the activation requirement with the declared WordPress 6.2 minimum.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Corrects the styling and height of the Exact option name input.
 
 = 1.0.0 =
 Initial release. Select options to track and review the privacy limitations.
